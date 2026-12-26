@@ -2,9 +2,9 @@
 
 An open-source learning project exploring explainable analysis of Indian index-options data, beginning with option-chain metrics.
 
-> **Project status: early-stage prototype.** The first Python analytics module is implemented with sample input and unit tests. This is not a production trading system.
+> **Project status: early-stage prototype.** Python analytics modules and a browser-based demo dashboard are included. This is not a production trading system.
 
-## Current working feature
+## Current working features
 
 The Python module in `src/option_chain.py` summarizes:
 - Total CE and PE open interest (OI).
@@ -13,7 +13,16 @@ The Python module in `src/option_chain.py` summarizes:
 - PCR by change in OI when the CE change denominator is positive.
 - Strike-wise CE/PE OI, change in OI, and LTP.
 
-It validates required fields, option types, non-negative OI/LTP/strike values, and duplicate contracts. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and usage, and [examples/sample_option_chain.json](examples/sample_option_chain.json) for sample input.
+It validates required fields, option types, non-negative OI/LTP/strike values, and duplicate contracts. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) and [examples/sample_option_chain.json](examples/sample_option_chain.json).
+
+## Demo dashboard
+
+Open [web/index.html](web/index.html) in a browser. It includes:
+- Responsive option-chain table with All strikes / Near ATM views.
+- Sample PCR and aggregate OI comparison.
+- Illustrative ATM Greeks.
+
+**All dashboard figures are hard-coded sample data.** The expiry selector is a UI demonstration only. This dashboard does not fetch live quotes, connect to a broker, or place orders.
 
 ## Run locally
 
@@ -26,7 +35,7 @@ python -m src.option_chain < examples/sample_option_chain.json
 
 ## IV and Greeks prototype
 
-A second module, `src/greeks.py`, provides a basic European Black-Scholes-Merton theoretical price, Delta, Gamma, daily Theta, Vega, Rho, and implied-volatility estimate from a market premium. See [docs/GREEKS.md](docs/GREEKS.md) and [examples/sample_greeks.json](examples/sample_greeks.json). This model has important assumptions and is educational only.
+`src/greeks.py` provides a basic European Black-Scholes-Merton theoretical price, Delta, Gamma, daily Theta, Vega, Rho, and implied-volatility estimate from a market premium. See [docs/GREEKS.md](docs/GREEKS.md) and [examples/sample_greeks.json](examples/sample_greeks.json). This model has important assumptions and is educational only.
 
 ## Goals
 
