@@ -1,0 +1,9 @@
+{
+  "spot": 22000,
+  "strike": 22000,
+  "years_to_expiry": 7,
+  "market_price": 180,
+  "rate": 0.06,
+  "dividend_yield": 0.0,
+  "option_type": "CE"
+}
