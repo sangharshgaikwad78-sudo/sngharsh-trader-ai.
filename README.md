@@ -24,6 +24,10 @@ python -m unittest discover -s tests -v
 python -m src.option_chain < examples/sample_option_chain.json
 ```
 
+## IV and Greeks prototype
+
+A second module, `src/greeks.py`, provides a basic European Black-Scholes-Merton theoretical price, Delta, Gamma, daily Theta, Vega, Rho, and implied-volatility estimate from a market premium. See [docs/GREEKS.md](docs/GREEKS.md) and [examples/sample_greeks.json](examples/sample_greeks.json). This model has important assumptions and is educational only.
+
 ## Goals
 
 - Explain option-chain concepts in beginner-friendly language.
