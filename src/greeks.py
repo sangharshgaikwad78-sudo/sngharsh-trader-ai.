@@ -103,8 +103,11 @@ def implied_volatility(market_price: float, spot: float, strike: float,
     if option_type not in ("CE", "PE"):
         raise GreeksError("option_type must be CE or PE")
     # Validate shared inputs independently of volatility.
-    if spot <= 0 or strike <= 0 or years_to_expiry <= 0:
-        raise GreeksError("spot, strike, and years_to_expiry must be greater than zero")
+    _validate(spot, strike, years_to_expiry, 0.2, rate, dividend_yield)
+    if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not math.isfinite(float(tolerance)) or tolerance <= 0:
+        raise GreeksError("tolerance must be a finite number greater than zero")
+    if isinstance(max_iterations, bool) or not isinstance(max_iterations, int) or max_iterations <= 0:
+        raise GreeksError("max_iterations must be a positive integer")
 
     discount_q = math.exp(-dividend_yield * years_to_expiry)
     discount_r = math.exp(-rate * years_to_expiry)
