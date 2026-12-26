@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Sangharsh Trader AI — Demo Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--muted:#9aabc3;--text:#edf3ff;--green:#31c48d;--red:#ff7272;--blue:#79a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#182a48 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--blue)}.tag{font-size:12px;color:#ffe1a6;border:1px solid #715b32;background:#332817;padding:5px 10px;border-radius:99px}
+.sub{color:var(--muted);margin:6px 0 22px}.notice{background:#2b2418;border:1px solid #725b31;color:#ffe4b3;border-radius:12px;padding:12px 14px;margin:16px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:linear-gradient(145deg,#152238,#101a2b);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.v{font-size:26px;font-weight:750;margin-top:5px}.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 12px}.section h2{font-size:17px;margin:0}.controls{display:flex;gap:8px;flex-wrap:wrap}select,button{background:#1b2b45;color:var(--text);border:1px solid #344a6c;border-radius:9px;padding:9px 12px;font:inherit}button{cursor:pointer}button.active{background:#29456f;border-color:#79a9ff}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{text-align:right;padding:11px 9px;border-bottom:1px solid #25354e}th{color:var(--muted);font-weight:600}th:first-child,td:first-child{text-align:left}.strike{font-weight:750;color:#fff}.pos{color:var(--green)}.neg{color:var(--red)}.barrow{display:grid;grid-template-columns:62px 1fr 56px;align-items:center;gap:9px;margin:15px 0;font-size:13px}.bar{height:9px;background:#26354b;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.call{background:var(--green)}.put{background:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0e192a}.metric b{display:block;font-size:18px;margin-top:4px}
+.footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.v{font-size:22px}.wrap{padding:20px 12px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">SANGHARSH <span>TRADER AI</span></div><div class="tag">DEMO DATA · NOT LIVE</div></header>
+<p class="sub">Option-chain analytics and option Greeks — educational dashboard</p>
+<div class="notice"><b>Demo mode:</b> All figures below are sample values for testing the interface. They are not live NSE/BSE prices or trading signals. No order is placed by this dashboard.</div>
+<section class="cards" aria-label="Market summary">
+<div class="card"><div class="k">Sample underlying</div><div class="v">NIFTY 50</div><div class="hint">Illustrative index</div></div>
+<div class="card"><div class="k">Sample spot</div><div class="v">24,850</div><div class="hint">Not a current quote</div></div>
+<div class="card"><div class="k">PCR (OI)</div><div class="v" id="pcr">1.12</div><div class="hint">Put OI ÷ Call OI</div></div>
+<div class="card"><div class="k">ATM IV</div><div class="v">14.8%</div><div class="hint">Illustrative implied volatility</div></div>
+</section>
+<div class="section"><h2>Option Chain</h2><div class="controls"><select id="expiry" aria-label="Demo expiry"><option>Demo expiry A</option><option>Demo expiry B</option></select><button id="all" class="active">All strikes</button><button id="atm">Near ATM</button></div></div>
+<section class="panel tablewrap"><table><thead><tr><th>Strike</th><th>Call OI</th><th>Call ΔOI</th><th>Call LTP</th><th>Put LTP</th><th>Put ΔOI</th><th>Put OI</th></tr></thead><tbody id="chain"></tbody></table></section>
+<div class="grid">
+<section><div class="section"><h2>Open Interest comparison</h2></div><div class="panel" id="bars"></div></section>
+<section><div class="section"><h2>ATM Greeks (sample)</h2></div><div class="panel"><div class="metrics">
+<div class="metric"><span class="k">Delta CE</span><b>+0.52</b></div><div class="metric"><span class="k">Delta PE</span><b>-0.48</b></div><div class="metric"><span class="k">Gamma</span><b>0.0008</b></div><div class="metric"><span class="k">Theta</span><b>-12.4</b></div><div class="metric"><span class="k">Vega</span><b>8.6</b></div><div class="metric"><span class="k">Rho</span><b>1.9</b></div>
+</div><p class="hint">Greeks are illustrative model outputs, not exchange-provided live values.</p></div></section>
+</div>
+<p class="footer">Sangharsh Trader AI · Open-source educational project · Demo data only</p>
+</main>
+<script>
+const rows=[
+{strike:24700,coi:125000,dcoi:12000,cltp:238,pltp:72,dpoi:-3000,poi:98000},
+{strike:24750,coi:148000,dcoi:9000,cltp:205,pltp:91,dpoi:2500,poi:112000},
+{strike:24800,coi:186000,dcoi:18000,cltp:174,pltp:116,dpoi:7000,poi:146000},
+{strike:24850,coi:210000,dcoi:22000,cltp:146,pltp:145,dpoi:16000,poi:235000},
+{strike:24900,coi:174000,dcoi:-4000,cltp:119,pltp:181,dpoi:11000,poi:198000},
+{strike:24950,coi:132000,dcoi:-7000,cltp:96,pltp:220,dpoi:8000,poi:156000},
+{strike:25000,coi:99000,dcoi:-9000,cltp:75,pltp:263,dpoi:5000,poi:124000}
+];
+const chain=document.querySelector('#chain'),bars=document.querySelector('#bars');
+function render(near=false){const data=near?rows.slice(2,5):rows;chain.innerHTML=data.map(r=>`<tr><td class="strike">${r.strike.toLocaleString('en-IN')}</td><td>${r.coi.toLocaleString('en-IN')}</td><td class="${r.dcoi>=0?'pos':'neg'}">${r.dcoi.toLocaleString('en-IN')}</td><td>${r.cltp}</td><td>${r.pltp}</td><td class="${r.dpoi>=0?'pos':'neg'}">${r.dpoi.toLocaleString('en-IN')}</td><td>${r.poi.toLocaleString('en-IN')}</td></tr>`).join('');const co=rows.reduce((s,r)=>s+r.coi,0),po=rows.reduce((s,r)=>s+r.poi,0);document.querySelector('#pcr').textContent=(po/co).toFixed(2);const max=Math.max(co,po);bars.innerHTML=[['Call OI',co,'call'],['Put OI',po,'put']].map(([label,val,cls])=>`<div class="barrow"><span>${label}</span><div class="bar"><div class="fill ${cls}" style="width:${val/max*100}%"></div></div><b>${(val/1000).toFixed(0)}k</b></div>`).join('')+'<p class="hint">Totals across the sample strikes shown in this demo.</p>';}
+document.querySelector('#all').addEventListener('click',()=>{document.querySelector('#all').classList.add('active');document.querySelector('#atm').classList.remove('active');render(false)});
+document.querySelector('#atm').addEventListener('click',()=>{document.querySelector('#atm').classList.add('active');document.querySelector('#all').classList.remove('active');render(true)});
+document.querySelector('#expiry').addEventListener('change',()=>{document.querySelector('.notice').innerHTML='<b>Demo mode:</b> Expiry selector is a UI example only; sample values do not change. Not live market data or trading signals.'});
+render();
+</script></body></html>
