@@ -1,0 +1,8 @@
+{
+  "rows": [
+    {"strike": 22000, "option_type": "CE", "oi": 100000, "change_oi": 12000, "ltp": 125.5},
+    {"strike": 22000, "option_type": "PE", "oi": 140000, "change_oi": 18000, "ltp": 118.0},
+    {"strike": 22100, "option_type": "CE", "oi": 85000, "change_oi": -4000, "ltp": 82.0},
+    {"strike": 22100, "option_type": "PE", "oi": 175000, "change_oi": 22000, "ltp": 151.0}
+  ]
+}
