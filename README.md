@@ -1,34 +1,41 @@
 # Sangharsh Trader AI
 
-An open-source learning project exploring explainable analysis of Indian index-options data, with an initial focus on option-chain metrics.
+An open-source learning project exploring explainable analysis of Indian index-options data, beginning with option-chain metrics.
 
-> **Project status: early-stage / documentation-first.** This repository is being set up. It does not currently provide verified trading signals, live broker connectivity, automated order execution, or a tested trading strategy.
+> **Project status: early-stage prototype.** The first Python analytics module is implemented with sample input and unit tests. This is not a production trading system.
+
+## Current working feature
+
+The Python module in `src/option_chain.py` summarizes:
+- Total CE and PE open interest (OI).
+- Total change in OI for CE and PE.
+- Put-call ratio (PCR) by OI.
+- PCR by change in OI when the CE change denominator is positive.
+- Strike-wise CE/PE OI, change in OI, and LTP.
+
+It validates required fields, option types, non-negative OI/LTP/strike values, and duplicate contracts. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and usage, and [examples/sample_option_chain.json](examples/sample_option_chain.json) for sample input.
+
+## Run locally
+
+Python 3.10+ is required. No third-party dependencies are needed.
+
+```bash
+python -m unittest discover -s tests -v
+python -m src.option_chain < examples/sample_option_chain.json
+```
 
 ## Goals
 
-- Present option-chain concepts in a clear, beginner-friendly way.
-- Explore open interest (OI), change in OI, put-call ratio (PCR), implied volatility (IV), and option Greeks.
+- Explain option-chain concepts in beginner-friendly language.
 - Separate observed market data from calculations, assumptions, and interpretations.
-- Build risk-first educational tools that never place orders.
-- Add tests and transparent documentation before any feature is described as production-ready.
+- Build risk-first educational tools that do not place orders.
+- Add tests and transparent documentation before describing features as production-ready.
 
-## Planned architecture
-
-1. **Data layer** — clearly sourced market data, timestamps, and data-quality checks.
-2. **Analytics layer** — documented calculations for OI, PCR, IV, and Greeks.
-3. **Explanation layer** — plain-language descriptions with uncertainty and limitations.
-4. **User interface** — a simple dashboard for learning and reviewing data.
-5. **Quality layer** — unit tests, sample fixtures, and reproducible examples.
-
-See [ROADMAP.md](ROADMAP.md) for the development plan and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+See [ROADMAP.md](ROADMAP.md) for planned work and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ## Safety and limitations
 
-This project is for education and research only. Options trading involves substantial risk. Nothing in this repository is investment advice or a recommendation to buy or sell. Do not connect it to a live account or use it to place trades. Any future market-data integration must respect the provider's terms and clearly display data freshness.
-
-## Current implementation
-
-At this stage, the repository contains project documentation and a proposed roadmap. Features will be marked complete only after working code, tests, and documentation are committed.
+This project is for education and research only. Options trading involves substantial risk. Nothing here is investment advice or a recommendation to buy or sell. No live broker connection, automated order execution, or market prediction is implemented. Do not place trades based on this project. Any future market-data integration must respect provider terms and clearly display data freshness.
 
 ## License
 
