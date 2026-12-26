@@ -1,30 +1,35 @@
 # Roadmap
 
-This roadmap describes intended work; it is not a claim that these features are already implemented.
+This roadmap distinguishes implemented prototype features from future work. Planned items are not claims of current functionality.
 
 ## Phase 1 — foundations
 - [x] Publish project purpose, scope, safety notes, and contribution guidance.
-- [ ] Choose a supported language and framework based on a working prototype.
-- [ ] Define data schemas and timestamp conventions.
-- [ ] Add sample, non-live option-chain fixtures.
+- [x] Define a Python project structure and sample JSON inputs.
+- [x] Add documentation for local development and the analytics modules.
+- [x] Add a browser-based dashboard using clearly labelled sample data.
 
 ## Phase 2 — transparent analytics
-- [ ] Implement and test OI and change-in-OI calculations.
-- [ ] Implement and test PCR with explicit denominator/zero handling.
-- [ ] Document IV and Greeks inputs, units, and limitations.
-- [ ] Add data validation and stale-data warnings.
+- [x] Implement option-chain totals for CE/PE open interest and change in OI.
+- [x] Implement PCR by OI and guarded PCR by change in OI.
+- [x] Add strike-wise option-chain summaries and input validation.
+- [x] Add an educational Black-Scholes-Merton prototype for theoretical pricing, Greeks, and implied volatility.
+- [x] Add unit tests and example inputs for the implemented calculations.
 
 ## Phase 3 — learning interface
-- [ ] Build a basic dashboard for sample data.
-- [ ] Explain each metric in beginner-friendly language.
-- [ ] Show calculations and source timestamps beside outputs.
+- [x] Build a basic dashboard for sample data.
+- [ ] Add beginner-friendly explanations for every displayed metric.
+- [ ] Show calculation breakdowns and explicit source timestamps in the interface.
+- [ ] Improve accessibility and add dashboard screenshots to the documentation.
 
-## Phase 4 — reliability
-- [ ] Add automated tests and continuous integration.
-- [ ] Add reproducible examples and screenshots.
-- [ ] Review security, dependencies, and data-provider terms.
+## Phase 4 — reliability and data integration
+- [x] Add an automated test workflow for pushes and pull requests.
+- [ ] Verify and document CI results for the current default branch.
+- [ ] Add broader edge-case and numerical validation tests.
+- [ ] Design a provider-neutral live market-data adapter with freshness indicators.
+- [ ] Review data-provider terms, dependency security, and operational failure handling.
 
-## Non-goals for the initial versions
-- No automated order placement.
-- No guaranteed-profit or prediction claims.
-- No use of private credentials or broker tokens in source control.
+## Non-goals for the current prototype
+- No automated order placement or broker integration.
+- No guaranteed-profit, signal accuracy, or market-prediction claims.
+- No storing broker credentials, API keys, or personal tokens in source control.
+- No claim that sample dashboard data is live market data.
