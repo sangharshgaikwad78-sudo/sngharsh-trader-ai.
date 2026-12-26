@@ -30,6 +30,16 @@ class GreeksTests(unittest.TestCase):
         with self.assertRaises(GreeksError):
             price_and_greeks(100, 100, 1, 0.2, option_type="CALL")
 
+    def test_implied_volatility_rejects_invalid_solver_settings(self):
+        with self.assertRaises(GreeksError):
+            implied_volatility(10, 100, 100, 1, tolerance=0)
+        with self.assertRaises(GreeksError):
+            implied_volatility(10, 100, 100, 1, max_iterations=0)
+
+    def test_implied_volatility_rejects_non_finite_market_inputs(self):
+        with self.assertRaises(GreeksError):
+            implied_volatility(10, 100, 100, 1, rate=float("nan"))
+
     def test_nonpositive_volatility(self):
         with self.assertRaises(GreeksError):
             price_and_greeks(100, 100, 1, 0)
