@@ -44,6 +44,22 @@ class AnalyzeOptionChainTests(unittest.TestCase):
         with self.assertRaises(OptionChainError):
             analyze_option_chain([row])
 
+    def test_non_finite_values_rejected(self):
+        for invalid in (float("nan"), float("inf"), float("-inf")):
+            row = {"strike": 22000, "option_type": "CE", "oi": 10, "change_oi": 1, "ltp": invalid}
+            with self.subTest(value=invalid), self.assertRaises(OptionChainError):
+                analyze_option_chain([row])
+
+    def test_zero_strike_rejected(self):
+        row = {"strike": 0, "option_type": "CE", "oi": 10, "change_oi": 1, "ltp": 5}
+        with self.assertRaises(OptionChainError):
+            analyze_option_chain([row])
+
+    def test_boolean_numeric_field_rejected(self):
+        row = {"strike": 22000, "option_type": "CE", "oi": True, "change_oi": 1, "ltp": 5}
+        with self.assertRaises(OptionChainError):
+            analyze_option_chain([row])
+
     def test_duplicate_contract_rejected(self):
         with self.assertRaises(OptionChainError):
             analyze_option_chain([self.rows[0], self.rows[0]])
