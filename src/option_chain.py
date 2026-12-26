@@ -6,6 +6,7 @@ No broker connection, prediction, or order placement is implemented.
 from __future__ import annotations
 
 import json
+import math
 import sys
 from collections import defaultdict
 from typing import Any
@@ -20,8 +21,12 @@ def _number(row: dict[str, Any], key: str, *, nonnegative: bool = True) -> float
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise OptionChainError(f"{key} must be a number")
     value = float(value)
+    if not math.isfinite(value):
+        raise OptionChainError(f"{key} must be finite")
     if nonnegative and value < 0:
         raise OptionChainError(f"{key} cannot be negative")
+    if key == "strike" and value == 0:
+        raise OptionChainError("strike must be greater than zero")
     return value
 
 
