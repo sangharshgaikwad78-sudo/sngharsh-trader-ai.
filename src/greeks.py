@@ -148,3 +148,21 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         return result
     volatility = payload["volatility"]
     return price_and_greeks(spot, strike, years, volatility, rate, dividend, option_type)
+
+
+def main() -> int:
+    import json
+    import sys
+    try:
+        payload = json.load(sys.stdin)
+        result = analyze(payload)
+        json.dump(result, sys.stdout, indent=2)
+        sys.stdout.write("\\n")
+        return 0
+    except (json.JSONDecodeError, KeyError, GreeksError, TypeError) as exc:
+        print(f"Input error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
